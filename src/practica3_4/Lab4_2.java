@@ -15,14 +15,14 @@ public class Lab4_2 {
         try {
             System.out.println(2 / 0);
         } catch (ArithmeticException e) {
-            System.out.println("Attempted division by zero");
+            System.out.println("Попытка деления на 0");
         }
     }
 
     //Задание 2
     public void exceptionDemo4() {
         Scanner myScanner = new Scanner(System.in);
-        System.out.print("Enter an integer: ");
+        System.out.print("Введите целое число: ");
         String intString = myScanner.next();
         int i = Integer.parseInt(intString);
         System.out.println(2 / i);
@@ -30,64 +30,64 @@ public class Lab4_2 {
 
     public void exceptionDemo5() {
         Scanner myScanner = new Scanner(System.in);
-        System.out.print("Enter an integer: ");
+        System.out.print("Введите целое число: ");
         String intString = myScanner.next();
         try {
             int i = Integer.parseInt(intString);
             System.out.println(2 / i);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input: not an integer");
+            System.out.println("Неверный ввод: это число не целое");
         } catch (ArithmeticException e) {
-            System.out.println("Attempted division by zero");
+            System.out.println("Попытка деления на 0");
         }
     }
 
     //Задание 3
     public void exceptionDemo6() {
         Scanner myScanner = new Scanner(System.in);
-        System.out.print("Enter an integer: ");
+        System.out.print("Введите целое число: ");
         String intString = myScanner.next();
         try {
             int i = Integer.parseInt(intString);
             System.out.println(2 / i);
         } catch (Exception e) {
-            System.out.println("Exception caught: " + e);
+            System.out.println("Поймано исключение: " + e);
         }
     }
 
     //Задание 4
     public void exceptionDemo7() {
         Scanner myScanner = new Scanner(System.in);
-        System.out.print("Enter an integer: ");
+        System.out.print("Введите целое число: ");
         String intString = myScanner.next();
         try {
             int i = Integer.parseInt(intString);
             System.out.println(2 / i);
         } catch (NumberFormatException e) {
-            System.out.println("Invalid input: not an integer");
+            System.out.println("Неверный ввод: это число не целое");
         } catch (ArithmeticException e) {
-            System.out.println("Attempted division by zero");
+            System.out.println("Попытка деления на 0");
         } finally {
-            System.out.println("Finally block executed");
+            System.out.println("Блок выполнен");
         }
     }
 
     //Задание 5
     public void getDetails1(String key) {
         if (key == null) {
-            throw new NullPointerException("null key in getDetails");
+            throw new NullPointerException("нулевой ключ в getDetails");
         }
-        System.out.println("data for " + key);
+        System.out.println("данные для " + key);
     }
 
     public void getDetails2(String key) {
         try {
             if (key == null) {
-                throw new NullPointerException("null key in getDetails");
+                throw new NullPointerException("нулевой ключ в getDetails");
             }
-            System.out.println("data for " + key);
+            System.out.println("данные для " + key);
         } catch (NullPointerException e) {
-            System.out.println("Caught: " + e.getMessage());
+            System.out.println("Поймано: " + e.getMessage());
         }
     }
 
@@ -97,21 +97,21 @@ public class Lab4_2 {
             String message = getDetails6(key);
             System.out.println(message);
         } catch (NullPointerException e) {
-            System.out.println("Caught in printMessage: " + e.getMessage());
+            System.out.println("Поймано в printMessage: " + e.getMessage());
         }
     }
 
     public String getDetails6(String key) {
         if (key == null) {
-            throw new NullPointerException("null key in getDetails");
+            throw new NullPointerException("нулевой ключ в getDetails");
         }
-        return "data for " + key;
+        return "данные для " + key;
     }
 
     //Задание 7
     public void getKey7() throws Exception {
         Scanner myScanner = new Scanner(System.in);
-        System.out.print("Enter key: ");
+        System.out.print("Введите ключ: ");
         String key = myScanner.next();
         printDetails7(key);
     }
@@ -127,9 +127,9 @@ public class Lab4_2 {
 
     private String getDetails7(String key) throws Exception {
         if (key.equals("")) {
-            throw new Exception("Key set to empty string");
+            throw new Exception("Ключ установлен в пустую строку");
         }
-        return "data for " + key;
+        return "данные для " + key;
     }
 
     //Задание 8
@@ -138,12 +138,12 @@ public class Lab4_2 {
         boolean success = false;
         while (!success) {
             try {
-                System.out.print("Enter key (empty string to cause error): ");
+                System.out.print("Введите ключ (пустая строка для вызова ошибки: ");
                 String key = myScanner.next();
                 printDetails8(key);
                 success = true;
             } catch (Exception e) {
-                System.out.println("Error: " + e.getMessage() + ". Try again.");
+                System.out.println("Ошибка: " + e.getMessage() + ". Попробуйте снова.");
             }
         }
     }
@@ -155,9 +155,9 @@ public class Lab4_2 {
 
     private String getDetails8(String key) throws Exception {
         if (key.equals("")) {
-            throw new Exception("Key set to empty string");
+            throw new Exception("Ключ установлен в пустую строку");
         }
-        return "data for " + key;
+        return "данные для " + key;
     }
 
     public static void main(String[] args) {
